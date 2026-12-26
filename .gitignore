@@ -1,0 +1,19 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+
+# IDE
+.idea/
+
+# Generated files
+workspace/
+outputs/
+tmp_check/
+evals/results/

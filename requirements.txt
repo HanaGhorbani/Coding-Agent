@@ -1,0 +1,8 @@
+openai
+python-dotenv
+pytest
+langchain
+langgraph
+langchain-openai
+mcp[cli]
+langchain-mcp-adapters
