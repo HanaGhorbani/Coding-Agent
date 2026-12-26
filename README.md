@@ -269,7 +269,7 @@ Project/
 ### 1. Clone the Repository
 
 ```bash
-git clone YOUR_REPOSITORY_URL
+git clone https://github.com/HanaGhorbani/Coding-Agent
 cd Project
 ```
 
@@ -318,8 +318,6 @@ OPENAI_API_KEY=ollama
 OPENAI_BASE_URL=http://localhost:11434/v1
 MODEL=qwen3:8b-gpu20
 ```
-
-**Important:** Never commit your actual `.env` file or API credentials to GitHub.
 
 ### 6. Build the Docker Image
 
@@ -370,15 +368,6 @@ Potential extensions include:
 - Measuring coding accuracy and execution time.
 - Improving error diagnosis and self-correction.
 - Supporting more sophisticated multi-agent workflows.
-
-## Author
-
-Developed as an academic project for the **Multi-Agent Systems (AI Agent)** course.
-
-**Project:** Autonomous Coding Agent  
-**Core Model:** Qwen3 8B  
-**Inference Engine:** Ollama  
-**Workflow Framework:** LangGraph
 
 ---
 
