@@ -120,13 +120,11 @@ Natural Language Instruction
 | Component | Responsibility |
 |---|---|
 | `graph.py` | Defines the LangGraph workflow |
-| `llm.py` | Configures the local LLM connection |
 | `mcp_server.py` | Provides MCP server functionality |
 | `tools.py` | Implements workspace interaction tools |
 | `verify.py` | Performs independent verification |
 | `sandbox.py` | Manages isolated Docker execution |
 | `workspace.py` | Prepares the workspace and tracks test integrity |
-| `coding_agent.py` | Contains the coding-agent implementation and tool-calling logic |
 
 ## MCP Tools
 
@@ -134,7 +132,6 @@ The agent uses tools to interact with its workspace.
 
 | Tool | Description |
 |---|---|
-| `list_files` | Lists files and directories |
 | `read_file` | Reads source files |
 | `write_file` | Creates or modifies implementation files |
 | `run_tests` | Executes automated tests |
@@ -198,13 +195,12 @@ It validates the following requirements:
 4. The original reference test file remains unchanged.
 5. The implementation passes the reference tests in a fresh Docker container.
 6. Additional output-schema checks validate detection results on the sample image.
-7. The final report includes the implementation and test status.
 
 The original test file is protected using SHA-256 hashing.
 
 ## Test Results
 
-The saved execution trace contains the following successful test run:
+A successful run produced the following test output:
 
 ```text
 ......                                                                   [100%]
@@ -221,17 +217,16 @@ The reference tests cover:
 - Valid bounding box coordinates.
 - Detection of at least one person.
 
-The execution trace also records successful independent verification.
+Each run saves its execution trace to `evals/results/last_trace.txt`. This folder is generated locally and is not tracked in Git.
 
 ## Project Structure
 
 ```text
-Project/
+Coding-Agent/
 │
 ├── agent/
 │   ├── __init__.py
 │   ├── graph.py
-│   ├── llm.py
 │   ├── mcp_server.py
 │   ├── tools.py
 │   ├── verify.py
@@ -248,7 +243,7 @@ Project/
 │       ├── test_detect.py
 │       └── yolov8n.pt
 │
-├── evals/
+├── evals/                  # generated at runtime
 │   └── results/
 │       ├── last_detect.py
 │       └── last_trace.txt
@@ -258,10 +253,7 @@ Project/
 ├── Modelfile.gpu-test
 ├── Modelfile.gpu20
 ├── requirements.txt
-├── run.py
-├── smoke_check.py
-├── smoke_tools.py
-└── smoke_verify.py
+└── run.py
 ```
 
 ## Installation and Setup
@@ -270,7 +262,7 @@ Project/
 
 ```bash
 git clone https://github.com/HanaGhorbani/Coding-Agent
-cd Project
+cd Coding-Agent
 ```
 
 ### 2. Create a Virtual Environment
@@ -333,18 +325,6 @@ python run.py
 
 The agent automatically prepares a clean workspace and starts the coding workflow.
 
-## Running Smoke Tests
-
-The repository includes additional scripts for checking individual components.
-
-```powershell
-python smoke_check.py
-python smoke_tools.py
-python smoke_verify.py
-```
-
-These scripts help validate the sandbox, workspace tools, and independent verification logic.
-
 ## Security Considerations
 
 The project implements several safeguards:
@@ -357,17 +337,6 @@ The project implements several safeguards:
 - Read-only workspace mounting.
 - Resource and execution-time limits.
 - Independent validation of generated code.
-
-## Future Improvements
-
-Potential extensions include:
-
-- Supporting multiple programming tasks.
-- Benchmarking different local LLMs.
-- Comparing GPU offloading configurations.
-- Measuring coding accuracy and execution time.
-- Improving error diagnosis and self-correction.
-- Supporting more sophisticated multi-agent workflows.
 
 ---
 
